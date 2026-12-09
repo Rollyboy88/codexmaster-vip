@@ -2,10 +2,8 @@
 
 **CODEXMASTER VIP** menu files.
 
-- `BRPlayerCharacterBase.lua` — BGMI `BRPlayerCharacterBase` script with the
-  in-game Lua menu (ESP, aimbot, magic bullet, recoil, speed, etc.).
-  Branding: `CODEXMASTER VIP` (was `@Black_Toxic000 | PREMIUM`).
-  Config global: `_G.CodexConfig` (renamed from `LexusConfig`).
-
-The Lua is decompiler output, so some lines are not valid Lua as-is and need
-reconstruction before the game will load it.
+- `BRPlayerCharacterBase.lua` — BGMI `BRPlayerCharacterBase` with the in-game Lua menu.
+  Branding `CODEXMASTER VIP`, config global `_G.CodexConfig`.
+- `meow_online_lua.lua` — single-file online panel client. Branding `CODEXMASTER`,
+  logo replaced, BUY KEY opens `https://raj.lvgames.shop/connect`.
+  Still needs the panel RSA public modulus and key id before login works.
