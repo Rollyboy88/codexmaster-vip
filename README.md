@@ -9,22 +9,23 @@
 
 ## Login (Kuro panel)
 
-`meow_online_lua.lua` now talks to the Kuro panel directly — no RSA/JWT, no extra bypass:
+Sirf ek cheez badalni hai — file ke top par:
+
+```lua
+ConnectionURL = "https://raj.lvgames.shop/connect",
+```
+
+Uske alawa kuch nahi (game `PUBG`, panel `staticWords`, RSA, key-id — kuch bhi nahi).
+
+Login flow:
 
 ```
-POST https://raj.lvgames.shop/connect
+POST <ConnectionURL>
      game=PUBG&user_key=<key>&serial=<device id>
  -> { "status": true, "data": { "real": "...", "token": "<md5>", ... } }
 ```
 
-The client rebuilds `game-user_key-serial-staticWords`, checks `md5()` equals `token`,
-then activates. The panel is re-checked every 5 minutes (expiry / block / device).
-
-Editable settings at the top of `meow_online_lua.lua`:
-
-| Field | Meaning |
-| --- | --- |
-| `ConnectionURL` | panel endpoint (`.../connect`) |
-| `Game` / `GameAlternates` | panel game name used when the key was created |
-| `StaticWords` | panel `staticWords` secret (token check) |
-| `DisplayName` / `Telegram` | in-menu branding |
+- `token == md5(real)` client me check hota hai (panel secret client me nahi rakha)
+- `real` ka prefix `PUBG-<key>-<serial>-` match hona zaroori hai
+- Login ke baad har 5 minute panel recheck (expired / blocked / device limit)
+- Key expiry `data.expired_date` se li jati hai
